@@ -1,0 +1,880 @@
+/* =========================================
+   DESIGN SYSTEM: SPECTACULAR CYBER-EDITORIAL
+   ========================================= */
+
+:root {
+    /* Colors - High Contrast Dark Mode */
+    --bg-deep: #050505;
+    --bg-surface: #0a0a0a;
+    --bg-card: rgba(20, 20, 20, 0.6);
+    
+    --text-main: #ffffff;
+    --text-dim: #888888;
+    --text-bright: #e0e0e0;
+    
+    /* Spectacular Gradients */
+    --gradient-primary: linear-gradient(135deg, #FF0080 0%, #7928CA 100%); /* Pink to Purple */
+    --gradient-secondary: linear-gradient(135deg, #007CF0 0%, #00DFD8 100%); /* Blue to Cyan */
+    --gradient-gold: linear-gradient(135deg, #F2994A 0%, #F2C94C 100%); /* Orange to Gold */
+    --gradient-green: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); /* Emerald */
+    
+    /* Effects */
+    --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+    --neon-glow: 0 0 20px rgba(121, 40, 202, 0.4);
+    
+    /* Layout */
+    --max-width: 1200px;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* =========================================
+   GLOBAL RESET & BASE
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    /* Ambient Background Glow */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(121, 40, 202, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(0, 223, 216, 0.08), transparent 40%);
+}
+
+/* Custom Selection Color */
+::selection {
+    background: rgba(255, 0, 128, 0.3);
+    color: white;
+}
+
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: var(--max-width);
+    height: 70px;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--glass-border);
+    border-radius: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.navbar:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(10, 10, 10, 0.85);
+}
+
+.nav-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: white;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* --- MENU LIST --- */
+.nav-menu {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    height: 100%;
+    list-style: none;
+    /* Do NOT set position: relative here, or it becomes the anchor! */
+}
+
+/* --- THE FIX ---
+   We use 'inline-block' to force the LI to shrink to the text size.
+   This ensures the dropdown (left: 0) aligns with the text, not the menu container.
+*/
+.nav-item {
+    position: relative;       /* This makes it the Anchor */
+    display: inline-block;    /* This prevents Flexbox stretching */
+    height: 100%;
+    vertical-align: middle;   /* Aligns it nicely in the navbar */
+}
+
+.nav-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+
+/* --- DROPDOWN MENU --- */
+.dropdown-menu {
+    display: none;
+    
+    /* Absolute positioning relative to the .nav-item (which is now tight to text) */
+    position: absolute;
+    top: 100%;
+    left: 0; 
+    
+    width: 200px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    z-index: 9999; /* High Z-Index to sit on top */
+    backdrop-filter: blur(10px);
+    margin-top: 10px;
+    animation: slideDown 0.2s ease-out;
+}
+/* =========================================
+   DROPDOWN - FORCED PIXEL POSITION
+   ========================================= */
+
+/* 1. General Base Styling (Shared) */
+.dropdown-menu1, 
+.dropdown-menu2, 
+.dropdown-menu3 {
+    display: none;
+    
+    /* Force absolute positioning relative to the navbar */
+    position: absolute; 
+    top: 100%;       /* Drops below the navbar height */
+    
+    /* Visual Styling */
+    width: 200px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 0.5rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    z-index: 9999; /* Sit on top */
+    backdrop-filter: blur(10px);
+    margin-top: 10px;
+    animation: slideDown 0.2s ease-out;
+}
+
+/* 2. FORCE PIXELS FOR EACH MENU */
+
+/* Grade 10 (First item on the right) */
+/* TWEAK this number if it's not under Grade 10 */
+.nav-item.dropdown1:hover .dropdown-menu1 {
+    display: block;
+    left: 400px; 
+}
+
+/* Grade 11 (Second item) */
+.nav-item.dropdown2:hover .dropdown-menu2 {
+    display: block;
+    left: 600px; 
+}
+
+/* Grade 12 (Third item) */
+.nav-item.dropdown3:hover .dropdown-menu3 {
+    display: block;
+    left: 800px; 
+}
+
+/* 3. Links Styling */
+.dropdown-menu1 a, 
+.dropdown-menu2 a, 
+.dropdown-menu3 a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #888;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.dropdown-menu1 a:hover, 
+.dropdown-menu2 a:hover, 
+.dropdown-menu3 a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(5px);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MOBILE FIX (Crucial for this method)
+   ========================================= */
+@media (max-width: 768px) {
+    /* On mobile, we MUST reset the forced pixels or the menu will be off-screen */
+    .dropdown-menu1, 
+    .dropdown-menu2, 
+    .dropdown-menu3 {
+        position: static !important;
+        left: 0 !important;
+        width: 100%;
+        box-shadow: none;
+        background: rgba(0,0,0,0.3);
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+        animation: none;
+    }
+}
+
+/* Show on Hover */
+.nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dropdown Links */
+.dropdown-menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #888;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* =========================================
+   MOBILE (Keep your existing mobile logic)
+   ========================================= */
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        top: 0;
+        left: 0;
+        transform: none;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 0 1.5rem;
+    }
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #0a0a0a;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-radius: 0 0 20px 20px;
+        position: absolute;
+        top: 70px;
+        left: 0;
+    }
+    .nav-menu.active { display: flex; }
+    
+    .nav-item {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .dropdown-menu {
+        position: static; /* Stack inside */
+        width: 100%;
+        box-shadow: none;
+        background: rgba(0,0,0,0.3);
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+        animation: none;
+    }
+
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block; 
+    }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dropdown Links */
+.dropdown-menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #888;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* =========================================
+   CONTAINER
+   ========================================= */
+.content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 120px 20px 60px;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HOME PAGE (HERO)
+   ========================================= */
+.intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.profile-img {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.profile-img::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    background: var(--gradient-primary);
+    filter: blur(40px);
+    opacity: 0.4;
+    z-index: -1;
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.3; transform: scale(0.95); }
+    100% { opacity: 0.5; transform: scale(1.05); }
+}
+
+.profile-img img {
+    width: 100%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transition: 0.5s ease;
+}
+
+.profile-img:hover img {
+    border-radius: 50%;
+    transform: scale(1.02);
+}
+
+.profile-info h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    
+    background: linear-gradient(to right, #fff, #888);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: white; 
+}
+
+.bio {
+    font-size: 1.4rem;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    max-width: 600px;
+}
+
+.interests h2 {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tag {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.3s;
+    cursor: default;
+}
+
+.tag:hover {
+    background: white;
+    color: black;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+}
+
+/* =========================================
+   SLIDESHOW & CARDS
+   ========================================= */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    min-height: 85vh;
+    margin: 0 auto;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title Slide */
+.title-slide {
+    text-align: center;
+    padding: 10vh 0;
+}
+
+.title-slide h1 {
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    margin-bottom: 1rem;
+    background: linear-gradient(to bottom, #ffffff 40%, #444444 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.title-slide h2 {
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* The "Spectacular" Card Design */
+.project-card, .reflection-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.project-card:hover, .reflection-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: var(--glass-shadow), 0 0 30px rgba(255,255,255,0.05);
+}
+
+/* Dynamic Header Styling */
+.project-header, .reflection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 2rem;
+}
+
+.project-header h2, .reflection-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: white;
+    margin: 0;
+}
+
+.project-meta {
+    display: flex;
+    gap: 1rem;
+}
+
+.project-subject, .project-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-dim);
+}
+
+/* Content Grid */
+.project-content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 4rem;
+}
+
+/* Images Section */
+.project-images {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.image-container {
+    position: relative;
+}
+
+.image-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.image-container img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: var(--glass-border);
+    transition: 0.4s;
+}
+
+.image-container:hover img {
+    transform: scale(1.03);
+    border-color: rgba(255,255,255,0.3);
+}
+
+.smaller-image {
+    max-height: 200px;
+    object-fit: cover;
+}
+
+/* Details Text */
+.project-details h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--text-bright);
+}
+
+/* Structured Content Styling */
+.structured-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.content-section {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.content-section:hover {
+    background: rgba(255,255,255,0.02);
+    border-color: rgba(255,255,255,0.05);
+}
+
+.section-title {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding-top: 4px;
+}
+
+.section-content {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* Reflection Card Specifics */
+.reflection-content {
+    padding: 0;
+}
+
+.reflection-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.reflection-image {
+    background: rgba(255,255,255,0.02);
+    border: var(--glass-border);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+}
+
+.image-caption {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-bright);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   NAVIGATION CONTROLS
+   ========================================= */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.next { right: -30px; }
+.prev { left: -30px; }
+
+.prev:hover, .next:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+.slide-indicators {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.indicator {
+    width: 40px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.indicator.active {
+    background: white;
+    width: 60px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+    .project-content {
+        grid-template-columns: 1fr;
+    }
+    .project-images {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    .image-container { width: 48%; }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        top: 0;
+        left: 0;
+        transform: none;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 0 1.5rem;
+    }
+    .nav-menu { display: none; }
+    .nav-menu.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0a0a0a;
+        padding: 2rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Mobile Dropdown Specifics */
+    .nav-menu.active .dropdown-menu {
+        display: block;
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        background: rgba(0,0,0,0.3);
+        padding-left: 1.5rem;
+        animation: none;
+        margin-top: 0.5rem;
+    }
+
+    .content { padding-top: 120px; }
+    
+    .profile-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .slideshow-container { min-height: auto; }
+    
+    .project-card, .reflection-card { padding: 1.5rem; margin-bottom: 2rem; }
+    .project-content { gap: 2rem; }
+    
+    .project-images { flex-direction: column; }
+    .image-container { width: 100%; }
+    
+    .project-header h2 { font-size: 1.8rem; }
+    
+    .content-section {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .prev, .next {
+        width: 50px; height: 50px;
+        top: auto; bottom: 20px;
+        transform: none;
+    }
+    .prev { left: 20px; }
+    .next { right: 20px; }
+}
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        top: 0;
+        left: 0;
+        transform: none;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding: 0 1.5rem;
+    }
+    .nav-menu { 
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        background: #0a0a0a;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-radius: 0 0 20px 20px;
+    }
+    .nav-menu.active { display: flex; }
+    
+    /* Reset Nav Item for Mobile */
+    .nav-item {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .dropdown-menu {
+        display: none; /* Hidden initially */
+        position: static !important; /* Stack inside */
+        width: 100%;
+        box-shadow: none;
+        background: rgba(0,0,0,0.3);
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+        animation: none;
+    }
+
+    /* Show dropdown when hovering the ITEM on mobile (since you are using hover in your HTML style) */
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block; 
+    }
+}

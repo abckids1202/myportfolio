@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MyPortfolio{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-card);
+                padding: 1rem 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                border-radius: 0 0 20px 20px;
+            }
+            .nav-menu.active { display: flex; }
+            .dropdown-menu {
+                position: static;
+                background: rgba(0,0,0,0.2);
+                box-shadow: none;
+                width: 100%;
+                display: none;
+                padding-left: 1.5rem;
+            }
+            .nav-item.dropdown:hover .dropdown-menu {
+                display: block; 
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">My<span>Portfolio</span></div>
+        
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item">
+                <a href="/" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item dropdown1">
+                <a href="#" class="nav-link">Grade 10 <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                <ul class="dropdown-menu1">
+                    <li><a href="/grade/10/term/1">Term 1</a></li>
+                    <li><a href="/grade/10/term/2">Term 2</a></li>
+                    <li><a href="/grade/10/term/3">Term 3</a></li>
+                    <li><a href="/grade/10/term/4">Term 4</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown2">
+                <a href="#" class="nav-link">Grade 11 <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                <ul class="dropdown-menu2">
+                    <li><a href="/grade/11/term/1">Term 1</a></li>
+                    <li><a href="/grade/11/term/2">Term 2</a></li>
+                    <li><a href="/grade/11/term/3">Term 3</a></li>
+                    <li><a href="/grade/11/term/4">Term 4</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown3">
+                <a href="#" class="nav-link">Grade 12 <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i></a>
+                <ul class="dropdown-menu3">
+                    <li><a href="/grade/12/term/1">Term 1</a></li>
+                    <li><a href="/grade/12/term/2">Term 2</a></li>
+                    <li><a href="/grade/12/term/3">Term 3</a></li>
+                    <li><a href="/grade/12/term/4">Term 4</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
